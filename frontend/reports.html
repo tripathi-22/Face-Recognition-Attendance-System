@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Reports — SmartClass</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="css/style.css" rel="stylesheet"/>
+</head>
+<body class="bg-gray-900 text-gray-100">
+  <div class="flex h-screen">
+    <aside id="sidebar" class="sidebar-expanded bg-gray-800 p-5">
+      <h1 class="text-2xl font-bold">SmartClass</h1>
+      <nav class="mt-6 space-y-3 text-lg">
+        <a href="index.html" class="block hover:text-blue-400">Dashboard</a>
+        <a href="students.html" class="block hover:text-blue-400">Students</a>
+        <a href="attendance.html" class="block hover:text-blue-400">Attendance</a>
+        <a href="realtime.html" class="block hover:text-blue-400">Real-Time Attendance</a>
+        <a href="reports.html" class="block font-semibold hover:text-blue-400">Reports</a>
+        <button id="toggleBtn" class="mt-6 px-3 py-1 bg-gray-700 rounded">Toggle Sidebar</button>
+      </nav>
+    </aside>
+
+    <main class="flex-1 p-8 overflow-y-auto">
+      <h2 class="text-3xl font-semibold mb-6">Reports</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card p-6">
+          <h3 class="text-xl mb-4">Weekly Attendance Trend</h3>
+          <canvas id="weeklyChart" height="160"></canvas>
+        </div>
+
+        <div class="card p-6">
+          <h3 class="text-xl mb-4">Top Present Students</h3>
+          <canvas id="topChart" height="160"></canvas>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

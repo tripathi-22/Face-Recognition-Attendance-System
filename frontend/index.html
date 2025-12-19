@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>SmartClass Attendance System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="css/style.css" rel="stylesheet" />
+</head>
+
+<body class="bg-gray-900 text-gray-100">
+    <div class="flex h-screen">
+
+        <!-- SIDEBAR -->
+        <aside class="w-64 bg-gray-800 p-5 space-y-6">
+            <h1 class="text-2xl font-bold">SmartClass</h1>
+
+            <nav class="space-y-4 text-lg">
+                <a href="index.html" class="block hover:text-blue-400">Dashboard</a>
+                <a href="students.html" class="block hover:text-blue-400">Students</a>
+                <a href="attendance.html" class="block hover:text-blue-400">Attendance</a>
+                <a href="realtime.html" class="block hover:text-blue-400">Real-Time Attendance</a>
+                <a href="reports.html" class="block hover:text-blue-400">Reports</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN DASHBOARD CONTENT -->
+        <main class="flex-1 p-8 overflow-y-auto">
+            <h2 class="text-3xl font-semibold mb-6">Dashboard Overview</h2>
+
+            <!-- CARDS -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- Total Students Card -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg transition">
+                    <h3 class="text-xl">Total Students</h3>
+                    <p id="totalStudents" class="text-4xl font-bold mt-4">--</p>
+                </div>
+
+                <!-- Today's Attendance -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg transition">
+                    <h3 class="text-xl">Today's Attendance</h3>
+                    <p id="todaysAttendance" class="text-4xl font-bold mt-4">--</p>
+                </div>
+
+                <!-- Last Recognized -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg transition">
+                    <h3 class="text-xl">Last Recognized</h3>
+                    <p id="lastRecognized" class="text-4xl font-bold mt-4">--</p>
+                </div>
+
+            </div>
+
+            <!-- Recent Attendance Table -->
+            <h3 class="text-2xl mt-10 mb-4">Recent Attendance</h3>
+
+            <table class="table-auto w-full bg-gray-800 rounded-xl overflow-hidden">
+                <thead class="bg-gray-700">
+                    <tr>
+                        <th class="p-3">Student ID</th>
+                        <th class="p-3">Time</th>
+                        <th class="p-3">Date</th>
+                    </tr>
+                </thead>
+                <tbody id="recentAttendance"></tbody>
+            </table>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>
